@@ -1,0 +1,165 @@
+{
+  "long": {
+    "check": "fresh-long-context",
+    "input": 519647,
+    "reused": 0,
+    "output": 181,
+    "ordered_exact": true,
+    "correct_codes": 15,
+    "finish": "stop",
+    "first_token_s": 21.71,
+    "total_s": 22.2,
+    "decode_tps": 400.4,
+    "drafted": 163,
+    "prefill_tps": 24119.4,
+    "expected_station_codes": [
+      [
+        "Alder",
+        966012
+      ],
+      [
+        "Maple",
+        990770
+      ],
+      [
+        "Dune",
+        808995
+      ],
+      [
+        "Larch",
+        220143
+      ],
+      [
+        "Cedar",
+        962015
+      ],
+      [
+        "Flint",
+        179737
+      ],
+      [
+        "Kestrel",
+        703339
+      ],
+      [
+        "Hazel",
+        191861
+      ],
+      [
+        "Beryl",
+        816589
+      ],
+      [
+        "Juniper",
+        906046
+      ],
+      [
+        "Opal",
+        973321
+      ],
+      [
+        "Elm",
+        964820
+      ],
+      [
+        "Grove",
+        515284
+      ],
+      [
+        "Nimbus",
+        530740
+      ],
+      [
+        "Iris",
+        975312
+      ]
+    ],
+    "answer_text": "Based on the dispatch ledger provided, here are the requested station codes:\n\nAlder = 966012\nMaple = 990770\nDune = 808995\nLarch = 220143\nCedar = 962015\nFlint = 179737\nKestrel = 703339\nHazel = 191861\nBeryl = 816589\nJuniper = 906046\nOpal = 973321\nElm = 964820\nGrove = 515284\nNimbus = 530740\nIris = 975312",
+    "wrong_or_missing": [],
+    "station_codes_correct_any_order": 15,
+    "station_codes_correct_order": true,
+    "numbers_in_requested_order": true,
+    "over_limit_http": 400
+  },
+  "262k": {
+    "check": "fresh-long-context",
+    "input": 261526,
+    "reused": 0,
+    "output": 187,
+    "ordered_exact": true,
+    "correct_codes": 15,
+    "finish": "stop",
+    "first_token_s": 11.44,
+    "total_s": 11.88,
+    "decode_tps": 431.1,
+    "drafted": 182,
+    "prefill_tps": 22924.4,
+    "expected_station_codes": [
+      [
+        "Juniper",
+        399502
+      ],
+      [
+        "Nimbus",
+        392904
+      ],
+      [
+        "Larch",
+        221043
+      ],
+      [
+        "Opal",
+        184412
+      ],
+      [
+        "Hazel",
+        196712
+      ],
+      [
+        "Beryl",
+        534729
+      ],
+      [
+        "Elm",
+        427068
+      ],
+      [
+        "Maple",
+        368088
+      ],
+      [
+        "Alder",
+        235222
+      ],
+      [
+        "Flint",
+        583953
+      ],
+      [
+        "Iris",
+        655076
+      ],
+      [
+        "Grove",
+        704601
+      ],
+      [
+        "Cedar",
+        714169
+      ],
+      [
+        "Kestrel",
+        196507
+      ],
+      [
+        "Dune",
+        527215
+      ]
+    ],
+    "answer_text": "Based on the dispatch ledger provided, here are the requested stations and their exact six-digit dispatch codes:\n\nJuniper = 399502\nNimbus = 392904\nLarch = 221043\nOpal = 184412\nHazel = 196712\nBeryl = 534729\nElm = 427068\nMaple = 368088\nAlder = 235222\nFlint = 583953\nIris = 655076\nGrove = 704601\nCedar = 714169\nKestrel = 196507\nDune = 527215",
+    "wrong_or_missing": [],
+    "station_codes_correct_any_order": 15,
+    "station_codes_correct_order": true,
+    "numbers_in_requested_order": true
+  }
+}

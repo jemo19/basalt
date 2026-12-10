@@ -1,0 +1,4 @@
+basalt generate: experts live in VRAM 10.7 GiB (64%), peer GPU 6.1 GiB (36%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all
+basalt serve: prompt split: 519642 tokens do not fit CUDA1's slots; read on CUDA0
+basalt serve: prompt split: 261521 tokens do not fit CUDA1's slots; read on CUDA0
+basalt serve: elastic KV: 519780 cells backed (+6078 MiB), the expert cache 6510 -> 2909 slots, in 319.1 ms

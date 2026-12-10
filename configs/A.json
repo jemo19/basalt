@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "models": [
+    {
+      "gpu": "0,1",
+      "gpu-mode": "peer",
+      "kv": "int8",
+      "max-context": 524288,
+      "grammar": true,
+      "model": "Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "stock-nvfp4-replay",
+      "vision": "off",
+      "max-running": 1,
+      "reasoning-effort": "none"
+    }
+  ]
+}

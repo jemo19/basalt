@@ -1,0 +1,6 @@
+basalt generate: experts live in VRAM 3.4 GiB (20%), peer GPU 13.5 GiB (80%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all
+basalt serve: prompt split: 519642 tokens read across, layers 20-39 on CUDA1
+basalt serve: prompt split: 519642 tokens in chunks of 17408 (29 on CUDA1, layers 20-39), 21477 ms (setup 41.8, stages 20752, state back 116, draft rows 0); CUDA1 4096 lent slots, its stage 18428 ms, 94598 experts streamed, 1514 MiB free after; CUDA0 21276 ms, 154576 streamed
+basalt serve: prompt split: 261521 tokens read across, layers 20-39 on CUDA1
+basalt serve: prompt split: 261521 tokens in chunks of 17664 (14 on CUDA1, layers 20-39), 9719 ms (setup 37.5, stages 9168, state back 58, draft rows 0); CUDA1 3213 lent slots, its stage 7758 ms, 38234 experts streamed, 1514 MiB free after; CUDA0 9569 ms, 64710 streamed
+basalt serve: elastic KV: 519780 cells backed (+5948 MiB), the expert cache 2048 -> 2048 slots, in 21.1 ms

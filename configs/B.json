@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "models": [
+    {
+      "gpu": "1,0",
+      "gpu-mode": "peer",
+      "spec": 7,
+      "kv": "int8",
+      "ple-io": "ram",
+      "expert-cache": 2048,
+      "vram-reserve-mib": 384,
+      "max-context": 524288,
+      "drafter": "dflash2",
+      "grammar": true,
+      "model": "Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "stock-nvfp4-replay",
+      "vision": "off",
+      "max-running": 1,
+      "reasoning-effort": "none"
+    }
+  ]
+}
