@@ -1,0 +1,9 @@
+basalt-bench: starting the engine for the quality suite (16 conversations)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 38.6 GiB
+basalt-bench: engine: warning: the device-planned MoE tail is off: an expert format the kernels do not cover
+basalt-bench: loading weights 38.6 / 38.6 GiB done (5 s)
+basalt-bench: engine ready in 16 s
+  quality 10/16 convs (conv 9, 900 rows) 23 s
+  quality 16/16 convs (conv 15, 129 rows) 31 s
+basalt-bench: warning: 169636 reference ids were not in the engine top-K rows (non-target ids bounded by row minimum)

@@ -1,0 +1,7 @@
+{"mode": "cross", "args": ["guard2/bin/basalt", "--serve", "--model", "Qwen4-OpenUncensored-Q5_K_S-L39-Q8-DFlash2.basalt", "--spec", "7", "--kv", "int8", "--ple-io", "direct", "--expert-cache", "2112", "--vram-reserve-mib", "412", "--max-context", "524288", "--drafter", "dflash2", "--grammar", "on", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--gpu", "1,0", "--gpu-mode", "peer", "--prompt-cache", "0"]}
+engine ready
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.2391295849956805}
+{"prompt": 510000, "n": 48, "digest": "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f", "s": 32.424444046991994}
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.3159251079923706}
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.21738479300984181}
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.21687650500098243}

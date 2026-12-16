@@ -1,0 +1,11 @@
+basalt-bench: starting newresident/bin/basalt (log: prefillopen/3-pairs/logs/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 38.6 GiB
+basalt-bench: loading weights 38.6 / 38.6 GiB done (5 s)
+basalt-bench: engine ready in 16 s
+  run 1 pp16384 16676 tokens, 11237 t/s engine, 11037 t/s wall
+  run 1 pp130345 132466 tokens, 16981 t/s engine, 16229 t/s wall
+  run 2 pp16384 16676 tokens, 9400 t/s engine, 9292 t/s wall
+  run 2 pp130345 132466 tokens, 16963 t/s engine, 16204 t/s wall
+  run 3 pp16384 16676 tokens, 9384 t/s engine, 9277 t/s wall
+  run 3 pp130345 132466 tokens, 16981 t/s engine, 16232 t/s wall

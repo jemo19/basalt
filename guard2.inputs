@@ -1,0 +1,5 @@
+4392792cbb42bf72454924862d189dbc458b9576af9604d9c228f210bb9ac7d4  include/basalt/models/qwen4exp/decode/verify.hpp
+80979d89f36cee386da8b7080bef1cbe20b560b9829d91fd82d85764d4fa7ad4  src/models/qwen4exp/decode/verify/capture.cpp
+2d6f5c96b06343fde3e3f810c288e419ee80ef67a3897c29e57a5019a21da9ce  src/models/qwen4exp/decode/verify/expert_resources.cpp
+747c1aab5c653e832b3c1d0b8a6efa62dfd8421dff368c39cce4347fa7c2c6ed  src/models/qwen4exp/decode/verify/peer_coverage.hpp
+34c9333d8b754cfd58f6a7f94077ca2f40993153f93de2b6d91883daf077334c  tests/models/qwen4exp/load/peer_deal_test.cpp

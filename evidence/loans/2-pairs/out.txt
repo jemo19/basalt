@@ -1,0 +1,4 @@
+engine ready
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.24304887100879569}
+{"prompt": 510000, "n": 48, "digest": "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f", "s": 32.36601063099806}
+{"prompt": 512, "n": 24, "digest": "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb", "s": 0.3066606509964913}

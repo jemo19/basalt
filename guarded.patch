@@ -1,0 +1,245 @@
+diff --git a/include/basalt/models/qwen4exp/decode/verify.hpp b/include/basalt/models/qwen4exp/decode/verify.hpp
+index 966482688..a3d96720a 100644
+--- a/include/basalt/models/qwen4exp/decode/verify.hpp
++++ b/include/basalt/models/qwen4exp/decode/verify.hpp
+@@ -524,9 +524,10 @@ private:
+     void size_window(int64_t n_vocab, const ModelGeometry& g, int64_t max_cells, int64_t k, int max_t);
+     // lays the arena out from `base` (null: counts only) for the head of form `head_form_`; its bytes
+     uint64_t carve(uint8_t* base, const ModelGeometry& g, int64_t k, int max_t);
+-    /// The windows run the tail now: always when the stage started with experts out of VRAM, and on a stage that started
+-    /// with every expert resident only while some are out (ar_off_); its zero-doorbell windows use nothing of the tail.
+-    bool tail_on() const { return dm_ != nullptr && !ar_on(); }
++    /// A zero-doorbell window needs no tail. A peer-only tail yields to the host when either card lends
++    /// enough space that an expert has no GPU copy. The two modes use the same alternate graph key.
++    bool peer_only_tail_ = false;
++    bool tail_on() const { return dm_ != nullptr && !ar_on() && !(peer_only_tail_ && ar_off_); }
+     bool dm_init(std::string& err);
+     // the head split by vocabulary with the peer card, when the peer streams its rows faster than CUDA0 does
+     void hs_init();
+diff --git a/src/models/qwen4exp/decode/verify/capture.cpp b/src/models/qwen4exp/decode/verify/capture.cpp
+index 7ccbbdfb9..fb1770e26 100644
+--- a/src/models/qwen4exp/decode/verify/capture.cpp
++++ b/src/models/qwen4exp/decode/verify/capture.cpp
+@@ -1,4 +1,5 @@
+ #include "common.hpp"
++#include "peer_coverage.hpp"
+ #include "basalt/core/diag.hpp"
+ #include "basalt/core/load_progress.hpp"
+ #include "basalt/models/qwen4exp/decode/verify.hpp"
+@@ -10,10 +11,19 @@
+ namespace basalt::core {
+ using namespace verify_detail;
+ 
+-// Whether the zero-doorbell graph is right for the next window: only while every expert of [lb_, le_) is in VRAM
++// Choose the next graph. The zero-doorbell graph applies only while every expert of [lb_, le_) is in VRAM
+ // now (the host table is the one the device copy was uploaded from).  A stage with a device-planned tail changes its
+ // commit's form with its graphs, so the last commit is settled in the old form first.
+ bool Verifier::refresh_ar(std::string& err) {
++    if (peer_only_tail_) {
++        const bool off = !peer_coverage(hits_.h_res, peer_->residency(), (size_t) g_->n_layers * g_->n_expert);
++        if (off == ar_off_) return true;
++        if (!settle_commit(err)) return false;
++        ar_off_ = off;
++        basalt::log::info("basalt verify", "Q5_K down: %s", off ? "a GPU copy is missing, plan on the host"
++                                                               : "both cards cover every expert, plan on the device");
++        return true;
++    }
+     if (!all_resident_ || ar_forced_ || hits_.h_res == nullptr || g_ == nullptr) return true;
+     const int64_t ne = g_->n_expert;
+     const int32_t* r = hits_.h_res + lb_ * ne;
+diff --git a/src/models/qwen4exp/decode/verify/expert_resources.cpp b/src/models/qwen4exp/decode/verify/expert_resources.cpp
+index 89a92b1ed..906b66175 100644
+--- a/src/models/qwen4exp/decode/verify/expert_resources.cpp
++++ b/src/models/qwen4exp/decode/verify/expert_resources.cpp
+@@ -1,6 +1,7 @@
+ #include "basalt/kernels/moe_ffn.hpp"
+ #include "basalt/core/device_copy.hpp"
+ #include "common.hpp"
++#include "peer_coverage.hpp"
+ #include "expert_plan.hpp"
+ #include "basalt/core/load_progress.hpp"
+ #include "basalt/models/qwen4exp/decode/verify.hpp"
+@@ -13,6 +14,7 @@
+ #include "basalt/kernels/iq_kernels.hpp"
+ #include "basalt/kernels/cpu/expert_layout.hpp"
+ #include "basalt/models/qwen4exp/geometry.hpp"
++#include "basalt/models/qwen4exp/shape.hpp"
+ #include "basalt/kernels/cpu/pool.hpp"
+ #include "basalt/kernels/pdl.hpp"
+ #include "basalt/core/progress.hpp"
+@@ -63,6 +65,8 @@ bool Verifier::dm_init(std::string& err) {
+     const ModelGeometry& g = *g_;
+     const auto& lay = basalt::kernels::cpu::expert_layout();
+     const char* why = nullptr;
++    peer_only_tail_ = false;
++    bool needs_coverage = false;
+     bool fine = false;   // the planner is off because nothing needs it
+     const bool peers = peer_ != nullptr || !xpeers_.empty();
+     const int64_t layer_end = le_ < 0 ? g.n_layers : le_;
+@@ -82,11 +86,24 @@ bool Verifier::dm_init(std::string& err) {
+     else if ((int64_t) std::min(max_t_, rows) * ss_->k > kDmCap) why = "the window is too large";   // (a batch window of more rows than a segment runs the host-planned tail)
+     for (int64_t l = 0; why == nullptr && l < g.n_layers; ++l) {
+         const auto& f = lay.fmt[(size_t) l];
++        // A host-planned miss can run on the GPU over PCIe. The device plan always sends it to the CPU,
++        // whose Q5_K dot rounds differently. Keep these pairs on the host plan unless both cards cover the model.
++        if (f.d_type == 13 && (f.gu_type == 8 || f.gu_type == 13)) needs_coverage = true;
+         if (!dec_moe_layer_ok(f, peers || split)) why = "an expert format the kernels do not cover";
+         // a split stage with no peer keeps the 640-wide tail: its slot table covers its own cache. NVFP4 2048 x 512
+         // joins when a peer card is present.
+         else if (split && !peers && f.n_ff != 640) why = "an expert format the kernels do not cover";
+     }
++    if (why == nullptr && needs_coverage) {
++        if (basalt::models::qwen4exp::shape_index() != basalt::models::qwen4exp::kA3bShape ||
++            split || all_resident_ || peer_ == nullptr || !xpeers_.empty() || route_prior_ > 0.0f || route_tail_skip_ > 0 ||
++            !peer_coverage(hits_.h_res, peer_->residency(), (size_t) g.n_layers * g.n_expert)) {
++            why = "these Q5_K down pairs require full two-card residency with standard routing";
++            fine = true;
++        } else {
++            peer_only_tail_ = true;
++        }
++    }
+     if (why != nullptr) {
+         if (fine) basalt::log::info("basalt verify", "the device-planned MoE tail is not needed: %s", why);
+         else if (all_resident_ && lay.native) basalt::log::info("basalt verify", "the device-planned MoE tail is off: %s (every expert is resident)", why);
+@@ -252,7 +269,7 @@ bool Verifier::dm_init(std::string& err) {
+     }
+     if (d->pdev >= 0) {
+         hs_init();
+-        gs_init();
++        if (!peer_only_tail_) gs_init();   // keep the recurrent state on the main card across planner changes
+     }
+     if (cpu_warm && codes_ok) {
+         CpuWarm* w = new CpuWarm;
+diff --git a/src/models/qwen4exp/decode/verify/peer_coverage.hpp b/src/models/qwen4exp/decode/verify/peer_coverage.hpp
+new file mode 100644
+index 000000000..6a30823de
+--- /dev/null
++++ b/src/models/qwen4exp/decode/verify/peer_coverage.hpp
+@@ -0,0 +1,17 @@
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++#include <vector>
++
++namespace basalt::core::verify_detail {
++
++// An expert is missing only if both slot indices are negative. Copies on a peer count once.
++inline bool peer_coverage(const int32_t* primary, const std::vector<int32_t>& peer, std::size_t n) {
++    if (primary == nullptr || n == 0 || peer.size() != n) return false;
++    int32_t missing = 0;
++    for (std::size_t i = 0; i < n; ++i) missing |= primary[i] & peer[i];
++    return missing >= 0;
++}
++
++}  // namespace basalt::core::verify_detail
+diff --git a/src/models/qwen4exp/kernels/dec_moe_experts.cuh b/src/models/qwen4exp/kernels/dec_moe_experts.cuh
+index d6e224936..e8bcee418 100644
+--- a/src/models/qwen4exp/kernels/dec_moe_experts.cuh
++++ b/src/models/qwen4exp/kernels/dec_moe_experts.cuh
+@@ -234,7 +234,8 @@ __device__ void dm_experts(DmShared& sm, const block_q8_1* __restrict__ xq, cons
+     X(16, 6) X(17, 6) X(18, 6) X(21, 6) X(22, 6) X(23, 6) X(29, 6) X(42, 6) \
+     X(22, 7) X(18, 7) X(21, 7) \
+     X(40, 40) X(46, 46) X(12, 7) X(12, 8) X(13, 8) X(14, 8) X(8, 8) X(21, 8) X(23, 8) \
+-    X(12, 14) X(13, 14) X(14, 14) X(12, 13) X(23, 13)   // IQ3_S / IQ4_XS gate/up, Q8_0 down; Q4_K / Q5_K / Q6_K gate/up, Q6_K down; Q4_K, IQ4_XS gate/up, Q5_K down
++    X(12, 14) X(13, 14) X(14, 14) \
++    X(12, 13) X(23, 13) X(8, 13) X(13, 13)   // Q4_K, IQ4_XS, Q8_0 or Q5_K gate/up with Q5_K down
+ // the mixed gate/up layers (GU_MIX) as (gate, up, down)
+ #define DM_MIX(X) X(22, 16, 42)
+ 
+diff --git a/tests/models/qwen4exp/kernels/dec_moe_parity.cpp b/tests/models/qwen4exp/kernels/dec_moe_parity.cpp
+index 9db691428..84a9eb8fc 100644
+--- a/tests/models/qwen4exp/kernels/dec_moe_parity.cpp
++++ b/tests/models/qwen4exp/kernels/dec_moe_parity.cpp
+@@ -5,7 +5,7 @@
+ //     build/dec_moe_parity --a3b [--bench]       (the same NVFP4 experts at Qwen4-35B-A3B's widths: 2048 wide, 512-wide
+ //                                                 experts, 256 experts top-8, windows of 1..32 rows; the fused VRAM check
+ //                                                 at windows of up to kVerifyDmMaxRows rows, and a two-card window of every width up to them)
+-//     build/dec_moe_parity --a3b-kq [--bench]    (Qwen4-35B-A3B's widths with the K-quant pairs of the Unsloth files, CUDA0's tail only)
++//     build/dec_moe_parity --a3b-kq [--bench]    (Qwen4-35B-A3B K-quant pairs, including peer math for Q5_K down)
+ //     build/dec_moe_parity --kq [--bench]        (synthetic Q4_K / Q5_K / Q6_K gate/up with Q5_1 / Q8_0 down, and
+ //                                                 IQ2_XXS / IQ2_S / IQ3_XXS / IQ4_XS gate/up with Q5_0 down, and
+ //                                                 IQ2_S / IQ3_XXS / IQ3_S gate/up with Q5_1 down, no GGUF)
+@@ -70,9 +70,10 @@ int main(int argc, char** argv) {
+     std::vector<int> auto_layers;
+     if (nvfp4) { fmt[0] = {40, 40}; auto_layers.push_back(0); layers.clear(); }
+     if (a3b_mx8) { fmt[0] = {46, 46}; auto_layers.push_back(0); layers.clear(); }
+-    if (a3b_kq) {   // the pairs of Unsloth's Qwen4-35B-A3B Q4_K_M / Q4_K_XL / Q6_K / Q8_0 files
++    if (a3b_kq) {   // Qwen4-35B-A3B expert pairs including mixed Q5_K layers
+         fmt[0] = {12, 13}; fmt[1] = {23, 13}; fmt[2] = {12, 14}; fmt[3] = {13, 14}; fmt[4] = {14, 14}; fmt[5] = {8, 8};
+-        auto_layers = {0, 1, 2, 3, 4, 5}; stress_n = 0;
++        fmt[6] = {8, 13}; fmt[7] = {13, 13};
++        auto_layers = {0, 1, 2, 3, 4, 5, 6, 7}; stress_n = 0;
+     } else if (kq) {
+         fmt[0] = {12, 7}; fmt[1] = {12, 8}; fmt[2] = {13, 8}; fmt[3] = {8, 8}; fmt[4] = {14, 8};
+         fmt[5] = {16, 6}; fmt[6] = {22, 6}; fmt[7] = {18, 6}; fmt[8] = {23, 6};
+@@ -120,7 +121,8 @@ int main(int argc, char** argv) {
+         std::printf("layer %d: gate/up type %d, down type %d, %lld wide, %lld-wide experts, %.2f MB per expert, formats %s\n",
+                     l, gt, dt, (long long) H, (long long) FF, L.bytes / 1e6,
+                     peer_ok ? "covered" : tail_ok ? "covered on CUDA0 (no peer kernel)" : "NOT COVERED");
+-        if (!tail_ok || (!a3b && !peer_ok)) { ++g_fail; continue; }
++        const bool q5_down = a3b_kq && dt == GGML_TYPE_Q5_K && (gt == GGML_TYPE_Q8_0 || gt == GGML_TYPE_Q5_K);
++        if (!tail_ok || ((!a3b || q5_down) && !peer_ok)) { ++g_fail; continue; }
+         // NX distinct experts' blobs; expert id e uses blob e % NX
+         constexpr int NX = 48;
+         std::vector<uint8_t> blobs = nvfp4 ? nvfp4_blobs(L, NX, rng) : a3b_mx8 ? mxfp8_blobs(L, NX, rng)
+@@ -217,7 +219,7 @@ int main(int argc, char** argv) {
+             }
+             const bool iq_ref = kq && dt == GGML_TYPE_Q5_1 &&
+                                 (gt == GGML_TYPE_IQ2_S || gt == GGML_TYPE_IQ3_XXS || gt == GGML_TYPE_IQ3_S);
+-            if (d == 0 && (iq_ref || (nvfp4 && a3b))) {
++            if (d == 0 && (iq_ref || q5_down || (nvfp4 && a3b))) {
+                 const auto xq = down(static_cast<const uint8_t*>(dv[d].xq), (size_t) MT * H / 32 * 36);
+                 check_iq_q5_reference(L, blobs, xq, G, b, l, dv[d].blob);
+ 
+@@ -240,7 +242,7 @@ int main(int argc, char** argv) {
+                 ck(cudaStreamSynchronize(s), "singleton peer math");
+                 const auto singleton = down(dv[d].out2, (size_t) K::kDmCap * H);
+                 report("peer math (alone vs group)", l, ndiff_rows(b, singleton, rows), rows.size() * H);
+-                if (nvfp4 && a3b) {
++                if (q5_down || (nvfp4 && a3b)) {
+                     // the same entries, written to other rows: a token's row does not follow its place in the window
+                     std::vector<int32_t> shifted((size_t) e);
+                     for (int i = 0; i < e; ++i) shifted[(size_t) i] = (G.dst[(size_t) i] + 17) % (int) K::kDmCap;
+diff --git a/tests/models/qwen4exp/load/peer_deal_test.cpp b/tests/models/qwen4exp/load/peer_deal_test.cpp
+index 7b003cafe..fe460b1e1 100644
+--- a/tests/models/qwen4exp/load/peer_deal_test.cpp
++++ b/tests/models/qwen4exp/load/peer_deal_test.cpp
+@@ -4,6 +4,7 @@
+ // adds, and a main card that holds every expert still gets copies dealt (the peer holds copies only).
+ #include "basalt/model/multi_gpu.hpp"
+ #include "models/qwen4exp/load/peer_deal.hpp"
++#include "models/qwen4exp/decode/verify/peer_coverage.hpp"
+ 
+ #include <cstdint>
+ #include <cstdio>
+@@ -102,9 +103,29 @@ void each_card_counts_its_own_copies() {
+     CHECK(peer_pick(d, owner, 2).experts.empty());
+ }
+ 
++void coverage_tracks_loans_and_duplicate_slots() {
++    using basalt::core::verify_detail::peer_coverage;
++    int32_t main[] = {0, 1, -1, -1};
++    std::vector<int32_t> peer = {-1, 0, 1, 2};
++    CHECK(peer_coverage(main, peer, 4));
++    main[1] = -1;   // lent to KV, but still on the peer
++    CHECK(peer_coverage(main, peer, 4));
++    main[0] = -1;
++    CHECK(!peer_coverage(main, peer, 4));
++    main[0] = 0;
++    CHECK(peer_coverage(main, peer, 4));
++    main[1] = 1;
++    peer[3] = -1;   // four slots for four experts, but one is a duplicate
++    CHECK(!peer_coverage(main, peer, 4));
++    CHECK(!peer_coverage(main, peer, 3));
++    CHECK(!peer_coverage(nullptr, peer, 4));
++    CHECK(!peer_coverage(main, {}, 0));
++}
++
+ }  // namespace
+ 
+ int main() {
++    coverage_tracks_loans_and_duplicate_slots();
+     own_lead_and_copies_follow_coldest_first();
+     no_copies_when_exclusive();
+     copies_alone_when_the_main_card_holds_every_expert();

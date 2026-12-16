@@ -1,0 +1,11 @@
+include/basalt/models/qwen4exp/decode/verify.hpp: OK
+src/models/qwen4exp/decode/verify/capture.cpp: OK
+src/models/qwen4exp/decode/verify/expert_resources.cpp: OK
+src/models/qwen4exp/decode/verify/peer_coverage.hpp: OK
+tests/models/qwen4exp/load/peer_deal_test.cpp: OK
+guard2/bin/basalt: OK
+guard2/bin/basalt-bench: OK
+guard2/bin/basalt-device: OK
+guard2/bin/dec_moe_parity: OK
+stderr logging: ok
+2413 matching build inputs

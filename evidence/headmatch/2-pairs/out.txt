@@ -1,0 +1,7 @@
+{"mode": "match", "args": ["newresident/bin/basalt", "--serve", "--model", "Qwen4-OpenUncensored-Q5_K_S-L39-Q8-DFlash2.basalt", "--spec", "7", "--kv", "int8", "--ple-io", "direct", "--expert-cache", "2112", "--vram-reserve-mib", "410", "--max-context", "524288", "--drafter", "dflash2", "--grammar", "on", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--gpu", "1,0", "--gpu-mode", "peer", "--prompt-cache", "0"]}
+engine ready
+{"prompt": 512, "n": 25, "digest": "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642", "s": 0.24006843799725175}
+{"prompt": 510000, "n": 48, "digest": "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f", "s": 32.33245005400386}
+{"prompt": 512, "n": 24, "digest": "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb", "s": 0.29866204199788626}
+{"prompt": 512, "n": 24, "digest": "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb", "s": 0.20482082800299395}
+{"prompt": 512, "n": 24, "digest": "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb", "s": 0.20527421499718912}

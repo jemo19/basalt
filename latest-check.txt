@@ -1,0 +1,12 @@
+include/basalt/models/qwen4exp/decode/verify.hpp: OK
+src/models/qwen4exp/decode/verify/capture.cpp: OK
+src/models/qwen4exp/decode/verify/expert_resources.cpp: OK
+src/models/qwen4exp/decode/verify/peer_coverage.hpp: OK
+tests/models/qwen4exp/load/peer_deal_test.cpp: OK
+resident/bin/basalt: OK
+resident/bin/basalt-bench: OK
+resident/bin/basalt-device: OK
+resident/bin/dec_moe_parity: OK
+resident/bin/expert_cache_segmented_test: OK
+stderr logging: ok
+2413 matching build inputs

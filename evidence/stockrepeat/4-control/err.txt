@@ -1,0 +1,10 @@
+basalt-bench: starting control/bin/basalt (log: stockrepeat/4-control/logs/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 34.1 GiB
+basalt-bench: loading weights 34.1 / 34.1 GiB done (5 s)
+basalt-bench: engine ready in 13 s
+  run 1 conv    429.4 tok/s, 1183 tokens
+  run 1 struct  900.0 tok/s, 7230 tokens
+  run 1 prose   315.0 tok/s, 1200 tokens
+  run 1 pp16384 16676 tokens, 10364 t/s engine, 10233 t/s wall
+  run 1 pp130345 132466 tokens, 27195 t/s engine, 26996 t/s wall

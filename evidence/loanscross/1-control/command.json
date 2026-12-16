@@ -1,0 +1,10 @@
+[
+  "python3",
+  "-Bu",
+  "transition2.py",
+  "Qwen4-OpenUncensored-Q5_K_S-L39-Q8-DFlash2.basalt",
+  "control/bin/basalt",
+  "510000",
+  "2112",
+  "cross"
+]

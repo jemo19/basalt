@@ -1,0 +1,12 @@
+basalt-bench: starting upstream/bin/basalt (log: prefillq5/4-control/logs/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 41.2 GiB
+basalt-bench: engine: warning: the device-planned MoE tail is off: an expert format the kernels do not cover
+basalt-bench: loading weights 41.2 / 41.2 GiB done (7 s)
+basalt-bench: engine ready in 19 s
+  run 1 pp16384 16676 tokens, 8731 t/s engine, 7225 t/s wall
+  run 1 pp130345 132466 tokens, 16459 t/s engine, 15668 t/s wall
+  run 2 pp16384 16676 tokens, 8048 t/s engine, 6777 t/s wall
+  run 2 pp130345 132466 tokens, 16101 t/s engine, 15337 t/s wall
+  run 3 pp16384 16676 tokens, 7983 t/s engine, 6713 t/s wall
+  run 3 pp130345 132466 tokens, 16010 t/s engine, 15255 t/s wall

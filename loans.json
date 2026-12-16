@@ -1,0 +1,516 @@
+[
+  {
+    "run": "loans",
+    "build": "A",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642"
+    ],
+    "output": [
+      25,
+      48,
+      25
+    ]
+  },
+  {
+    "run": "loans",
+    "build": "C",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2562,
+    "moved": 656,
+    "held": 81,
+    "taken": 575,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24
+    ]
+  },
+  {
+    "run": "loansfixed",
+    "build": "A",
+    "fixed": true,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2543,
+    "moved": 675,
+    "held": 81,
+    "taken": 594,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "a9cef333d1975dba1e6cd70b91460722263dd4a671c29c9ee9a3e7a179942809",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loansfixed",
+    "build": "C",
+    "fixed": true,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2558,
+    "moved": 660,
+    "held": 81,
+    "taken": 579,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "a9cef333d1975dba1e6cd70b91460722263dd4a671c29c9ee9a3e7a179942809",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loanscross",
+    "build": "A",
+    "fixed": false,
+    "reserve": 356,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2563,
+    "moved": 655,
+    "held": 81,
+    "taken": 574,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loanscross",
+    "build": "C",
+    "fixed": false,
+    "reserve": 412,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2548,
+    "moved": 670,
+    "held": 81,
+    "taken": 589,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642"
+    ],
+    "output": [
+      25,
+      48,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "run": "loansrepeat",
+    "build": "A",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642"
+    ],
+    "output": [
+      25,
+      48,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "run": "loansrepeat",
+    "build": "C",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2562,
+    "moved": 656,
+    "held": 81,
+    "taken": 575,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loansmatch",
+    "build": "A",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642"
+    ],
+    "output": [
+      25,
+      48,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "run": "loansmatch",
+    "build": "C",
+    "fixed": false,
+    "reserve": 410,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642"
+    ],
+    "output": [
+      25,
+      48,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "run": "loansmatchedfixed",
+    "build": "A",
+    "fixed": true,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2543,
+    "moved": 675,
+    "held": 81,
+    "taken": 594,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "a9cef333d1975dba1e6cd70b91460722263dd4a671c29c9ee9a3e7a179942809",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loansmatchedfixed",
+    "build": "C",
+    "fixed": true,
+    "reserve": 416,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2543,
+    "moved": 675,
+    "held": 81,
+    "taken": 594,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "a9cef333d1975dba1e6cd70b91460722263dd4a671c29c9ee9a3e7a179942809",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93",
+      "afc5996c99209da0f0722db3889f27a87cc8aaf21b67923adbc5b304eae89f93"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loanspeer",
+    "build": "A",
+    "fixed": false,
+    "reserve": 358,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2562,
+    "moved": 656,
+    "held": 81,
+    "taken": 575,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "loanspeer",
+    "build": "C",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2562,
+    "moved": 656,
+    "held": 81,
+    "taken": 575,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "headloan",
+    "build": "D",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "headloan",
+    "build": "E",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2562,
+    "moved": 656,
+    "held": 81,
+    "taken": 575,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "headmatch",
+    "build": "D",
+    "fixed": false,
+    "reserve": 384,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 0,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "run": "headmatch",
+    "build": "E",
+    "fixed": false,
+    "reserve": 410,
+    "primary": 3218,
+    "peer": 7103,
+    "duplicate": 81,
+    "remaining": 2549,
+    "moved": 669,
+    "held": 81,
+    "taken": 588,
+    "drop": 1,
+    "back": 0,
+    "ids": [
+      "4d91cb8294dcfb8382e85121a53388430510f5a1dfe895327118468bfde57642",
+      "d372f98a23585cda92ddfdb903528acc9e6ed7aa1ecbd1b8083ee47b679a4f7f",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb",
+      "46129e5df6ab1f5d9f66511a7ebb014ab429c5a00d4f9aadbb3bd6d2cc95c9cb"
+    ],
+    "output": [
+      25,
+      48,
+      24,
+      24,
+      24
+    ]
+  }
+]

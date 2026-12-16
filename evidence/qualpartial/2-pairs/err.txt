@@ -1,0 +1,48 @@
+basalt-bench: starting the engine for the quality suite (417 conversations)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 38.6 GiB
+basalt-bench: loading weights 38.6 / 38.6 GiB done (5 s)
+basalt-bench: engine ready in 16 s
+  quality 10/417 convs (conv 9, 700 rows) 20 s
+  quality 20/417 convs (conv 19, 700 rows) 35 s
+  quality 30/417 convs (conv 29, 700 rows) 53 s
+  quality 40/417 convs (conv 39, 700 rows) 74 s
+  quality 50/417 convs (conv 49, 140 rows) 91 s
+  quality 60/417 convs (conv 59, 700 rows) 112 s
+  quality 70/417 convs (conv 69, 694 rows) 129 s
+  quality 80/417 convs (conv 79, 700 rows) 146 s
+  quality 90/417 convs (conv 89, 700 rows) 164 s
+  quality 100/417 convs (conv 99, 700 rows) 185 s
+  quality 110/417 convs (conv 109, 261 rows) 200 s
+  quality 120/417 convs (conv 119, 377 rows) 217 s
+  quality 130/417 convs (conv 129, 316 rows) 237 s
+  quality 140/417 convs (conv 139, 325 rows) 251 s
+  quality 150/417 convs (conv 149, 676 rows) 269 s
+  quality 160/417 convs (conv 159, 469 rows) 288 s
+  quality 170/417 convs (conv 169, 900 rows) 308 s
+  quality 180/417 convs (conv 179, 715 rows) 329 s
+  quality 190/417 convs (conv 189, 900 rows) 353 s
+  quality 200/417 convs (conv 199, 515 rows) 376 s
+  quality 210/417 convs (conv 209, 656 rows) 396 s
+  quality 220/417 convs (conv 219, 763 rows) 416 s
+  quality 230/417 convs (conv 229, 900 rows) 437 s
+  quality 240/417 convs (conv 239, 157 rows) 443 s
+  quality 250/417 convs (conv 249, 396 rows) 451 s
+  quality 260/417 convs (conv 259, 146 rows) 456 s
+  quality 270/417 convs (conv 269, 139 rows) 461 s
+  quality 280/417 convs (conv 279, 102 rows) 467 s
+  quality 290/417 convs (conv 289, 173 rows) 473 s
+  quality 300/417 convs (conv 299, 144 rows) 489 s
+  quality 310/417 convs (conv 309, 625 rows) 504 s
+  quality 320/417 convs (conv 319, 700 rows) 518 s
+  quality 330/417 convs (conv 329, 254 rows) 530 s
+  quality 340/417 convs (conv 339, 274 rows) 543 s
+  quality 350/417 convs (conv 349, 700 rows) 557 s
+  quality 360/417 convs (conv 359, 700 rows) 574 s
+  quality 370/417 convs (conv 369, 97 rows) 579 s
+  quality 380/417 convs (conv 379, 89 rows) 583 s
+  quality 390/417 convs (conv 389, 127 rows) 588 s
+  quality 400/417 convs (conv 399, 129 rows) 593 s
+  quality 410/417 convs (conv 409, 23 rows) 597 s
+  quality 417/417 convs (conv 416, 600 rows) 623 s
+basalt-bench: warning: 4470228 reference ids were not in the engine top-K rows (non-target ids bounded by row minimum)
