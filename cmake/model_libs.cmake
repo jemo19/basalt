@@ -18,6 +18,12 @@ target_compile_definitions(model PRIVATE BASALT_KNOWN_MODELS="${_basalt_known}" 
 target_include_directories(model PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(model PUBLIC artifact warnings)
 
+if(BASALT_MODEL_MISTRAL5)
+add_library(model_mistral5 STATIC src/models/mistral5/adapter.cpp src/models/mistral5/forward.cu)
+target_include_directories(model_mistral5 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src PRIVATE ${_gpu_include_directories} ${CMAKE_CURRENT_SOURCE_DIR}/src/program/tokenizer)
+target_link_libraries(model_mistral5 PUBLIC model tokenizer session_core kernels core ${_gpu_runtime_target})
+endif()
+
 if(BASALT_MODEL_QWEN4EXP)
 add_library(model_qwen4exp STATIC src/models/qwen4exp/adapter.cpp src/models/qwen4exp/flags.cpp
   src/models/qwen4exp/load/engine_local.cpp
