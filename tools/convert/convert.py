@@ -17,6 +17,7 @@
     python3 tools/convert/convert.py --checkpoint QWEN35_DIR --out MODEL.basalt [--drafter DFLASH2_DIR] [--head nvfp4] [--name NAME] [--workers N] [--force]
     python3 tools/convert/convert.py --checkpoint INKLING2_DIR --out MODEL.basalt [--dflash2 DFLASH2_DIR] [--trunk bf16] [--name NAME] [--workers N] [--force]
     python3 tools/convert/convert.py --checkpoint ERNIE55_DIR --out MODEL.basalt [--name NAME] [--workers N] [--force]
+    python3 tools/convert/convert.py --checkpoint MISTRAL5_NANO_DIR --out MODEL.basalt [--mistral5-extras DIR] [--force]
     python3 tools/convert/convert.py --sections-from BASE.basalt --exl3 DIR --out MODEL.basalt [--dense-q8-0] [--ngram-from-base] \\
         [--name NAME] [--workers N] [--force]
 
@@ -681,10 +682,16 @@ def main():
                          "(default) or to NVFP4")
     ap.add_argument("--mlp-nvfp4", action="store_true",
                     help="with a gemma4 --checkpoint: the MLP's projections as NVFP4 (the attention's stay FP8)")
+    ap.add_argument("--mistral5-extras", metavar="DIR",
+                    help="also preserve the optional vision and MTP tensors from a Mistral 5 Nano checkpoint in DIR")
     ap.add_argument("--force", action="store_true", help="overwrite --out")
     ap.add_argument("--dry-run", action="store_true",
                     help="with --gguf (except inkling2): print every section's offset and size without writing the output pack")
     a = ap.parse_args()
+    nano = bool(a.checkpoint and (Path(a.checkpoint) / "params.json").is_file()
+                and (Path(a.checkpoint) / "tekken.json").is_file())
+    if a.mistral5_extras and (not nano or a.sections_from or not a.out or a.verify or a.into):
+        ap.error("--mistral5-extras takes a Mistral 5 Nano --checkpoint and --out")
     if a.max_part_gb <= 0:
         ap.error("--max-part-gb must be above 0")
     global _PART_CUT
@@ -857,6 +864,12 @@ def main():
             ap.error("--dflash2 goes with an inkling2 checkpoint; use --drafter for qwen35")
         if a.trunk:
             ap.error("--trunk goes with an inkling2 checkpoint")
+        if nano:
+            if a.drafter or a.head:
+                ap.error("Mistral 5 Nano takes no auxiliary checkpoint")
+            import checkpoint_mistral5
+            checkpoint_mistral5.build(a, fingerprint)
+            return
         if checkpoint_model_type(Path(a.checkpoint)) == "ernie5_5_moe":
             if a.drafter or a.head:
                 ap.error("--drafter and --head go with a qwen35 checkpoint")
