@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "models": [
+    {
+      "alias": "qwen4-unbound-tensor",
+      "model": "models/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt",
+      "gpu": "1,0",
+      "gpu-mode": "tensor",
+      "max-context": 1048576,
+      "kv": "int8",
+      "vision": "off",
+      "max-running": 1,
+      "reasoning-effort": "high",
+      "spec": 7,
+      "ple-io": "direct",
+      "vram-reserve-mib": 384,
+      "drafter": "dflash2",
+      "grammar": true,
+      "prefill": "auto:16384",
+      "kv-resident": 131072
+    }
+  ]
+}
