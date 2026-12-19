@@ -28,6 +28,28 @@ void turn(std::vector<int64_t>& ids, int64_t role, int len) {
 
 int run_prompt_parts_test() {
     {
+        using basalt::program::serve::can_checkpoint_tail;
+        using basalt::program::serve::tail_victim;
+        check(can_checkpoint_tail(3, 1, 3, 0), "a root leaves room for a tail and a turn");
+        check(!can_checkpoint_tail(0, 0, 6, 0), "disabled cache");
+        check(!can_checkpoint_tail(2, 0, 6, 0), "small cache keeps its root and turn");
+        check(!can_checkpoint_tail(6, 5, 6, 0), "no room beside the next turn");
+        check(!can_checkpoint_tail(6, 0, 0, 0), "no pool");
+        check(!can_checkpoint_tail(6, 1, 2, 0), "pool smaller than the chain limit");
+        check(!can_checkpoint_tail(6, 1, 5, 3), "other slots leave only one place");
+        check(can_checkpoint_tail(6, 1, 5, 2), "other slots leave two places");
+        using C = basalt::core::ConversationCheckpoint;
+        std::vector<C> checks(4);
+        checks[0].source = C::kRoot;
+        checks[1].anchor = true;
+        checks[2].source = C::kPeriodic;
+        check(tail_victim(checks, 1) == 2, "drop the tail before the anchor and turn");
+        checks.erase(checks.begin() + 2);
+        check(tail_victim(checks, 1) == 1, "normal eviction without a tail");
+        checks[0].source = C::kPeriodic;
+        check(tail_victim(checks, 2) == 0, "a tail at the front is not a root");
+    }
+    {
         using basalt::program::serve::fold_turn_prefix;
         using basalt::program::serve::folded_prompt_rows;
         std::vector<int64_t> ids;

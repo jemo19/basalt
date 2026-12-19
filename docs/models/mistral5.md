@@ -145,6 +145,12 @@ length. `tools/mistral5_long_gate.py` runs it against a server. The DeltaProduct
 context, and each sparse attention layer reads its best 2,048 keys, so a long read costs the cells above and a prompt-read
 rate that falls with the length.
 
+With one slot and streamed experts, a text turn of at least 4,096 fresh tokens can keep one extra checkpoint
+48 to 63 tokens before its end. A request changing only those last tokens can reuse the exact matching prefix.
+The initial read pays for the snapshot and a short read in windows, which can round differently from a whole
+prompt pass. This needs a prompt cache of at least three entries with room for both the stop and the turn end.
+Scored reads and requests with pictures do not add this checkpoint.
+
 ## Two cards
 
 `--gpu-mode peer` puts the experts' blocks of layers on up to five peer cards beside the main one; the speed tables below

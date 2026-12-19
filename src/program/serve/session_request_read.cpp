@@ -278,7 +278,18 @@ Flow SessionRequest::read_to(int64_t to) {
                 at, text_end, gridded, batch_running, rt_.session().prefill_window_rows(), alone_rows,
                 rt_.session().prefill_beside_rows(), one_part, rt_.session().prefill_alone_min_rows());
             const int grid = gs.grid;
-            const int64_t end = gs.end;
+            int64_t end = gs.end;
+            if (to == turn_at && end == to && to != root_at && !resumed_partial && !can_yield && !gridded &&
+                !batch_running && !gs.beside && !gs.between && gs.next_n == 0 && grid == 0 && ppl == nullptr &&
+                runtime_.req_imgs.empty() && runtime_.solo_out == nullptr && runtime_.o.prompt_cache >= 3) {
+                const int64_t cut = rt_.session().prompt_tail_checkpoint(at, end);
+                if (at < cut && cut < end) {
+                    size_t other = 0;
+                    for (const BSlot& slot : rt_.bs) other += slot.checks.size();
+                    if (can_checkpoint_tail(runtime_.o.prompt_cache, runtime_.checks.size(), runtime_.check_pool, other))
+                        end = cut;
+                }
+            }
             pr.tokens = ids32.data() + at;
             pr.n_tokens = (int) (end - at);
             pr.pos = at;
@@ -319,6 +330,10 @@ Flow SessionRequest::read_to(int64_t to) {
             if (!runtime_.halted()) {
                 at = end;
                 resumed_chunk = 0;
+                if (r.ok() && end < gs.end && !rt_.checkpoint_at(at, ConvCheckpoint::kPeriodic, ids)) {
+                    std::printf("ERR saving a conversation checkpoint failed: %s\n", runtime_.err.c_str());
+                    return Flow::error;
+                }
                 // a shorter request waits (BYIELD): the read gives way at this chunk's end, its part kept in its slot
                 // A lone grid can be withdrawn after its part (for example, if a room check succeeded but the
                 // prompt had to borrow expert slots). In that case finish the read without giving way.

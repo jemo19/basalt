@@ -12,6 +12,19 @@
 
 namespace basalt::program::serve {
 
+/// A tail is expendable, even when it was the first checkpoint of a prompt without a system turn.
+template <class Checkpoint>
+size_t tail_victim(const std::vector<Checkpoint>& checks, size_t fallback) {
+    for (size_t i = 0; i < checks.size(); ++i)
+        if (checks[i].source == Checkpoint::kPeriodic) return i;
+    return fallback;
+}
+
+/// Leave space in the chain and the shared pool for the turn end as well as the optional stop.
+inline bool can_checkpoint_tail(int capacity, size_t used, size_t pool, size_t other) {
+    return capacity >= 3 && used <= (size_t) (capacity - 2) && pool >= 3 && used + other <= pool - 2;
+}
+
 /// Defer both parts only when another request can share the windows and the first stop of a fresh
 /// prompt is its turn checkpoint. A root, a media checkpoint or a restored prefix stays on the admission path.
 inline bool fold_turn_prefix(int64_t at, int64_t to, int64_t turn, int64_t limit, size_t slots, bool another_request) {

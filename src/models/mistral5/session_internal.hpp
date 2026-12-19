@@ -167,6 +167,11 @@ public:
 
     // session_prompt.cpp
     model::Result prefill_chunk(const model::PrefillRequest& r) override;
+    int64_t prompt_tail_checkpoint(int64_t begin, int64_t end) const override {
+        // A short suffix runs in windows without another pass over the streamed experts.
+        if (m_.slots() != 1 || end - begin < 4096 || chunk_from() < 4 * kRows) return 0;
+        return (end / kRows - 3) * kRows;
+    }
     /// With other slots: a read's chunks on the grid, each read on the serving thread between their rounds (never beside
     /// them: the prompt path lends the expert tier the windows read, and gives it back before the next round).
     int prefill_window_rows() const override { return m_.slots() > 1 ? kGridRows : 0; }

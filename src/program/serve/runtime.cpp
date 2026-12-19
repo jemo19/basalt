@@ -434,7 +434,8 @@ void Runtime::keep_check(ConvCheckpoint&& c) {
         std::vector<uint64_t> stamps;
         stamps.reserve(checks.size());
         for (const ConvCheckpoint& k : checks) stamps.push_back(k.used);
-        const size_t victim = basalt::program::conv_cache::eviction_victim(stamps.data(), stamps.size(), o.prompt_cache);
+        const size_t victim = tail_victim(checks, basalt::program::conv_cache::eviction_victim(
+                                                      stamps.data(), stamps.size(), o.prompt_cache));
         if (ckd_inflight(checks[victim].state_a.data())) {
             ckd_finish();   // a failed save drops its own checkpoint: look again
             continue;
@@ -593,7 +594,16 @@ void Runtime::trim_check_pool() {
         }
         const size_t most = basalt::program::conv_cache::pool_most(o.prompt_cache, o.batch);
         if (held <= most && (check_bytes == 0 || held_bytes <= check_pool * check_bytes)) return;
-        const auto [chain, at] = basalt::program::conv_cache::pool_victim(stamps);
+        auto [chain, at] = basalt::program::conv_cache::pool_victim(stamps);
+        // An optional tail must not displace a root or a turn from the shared pool.
+        for (size_t i = 0; i < chains.size(); ++i) {
+            const size_t tail = tail_victim(*chains[i], chains[i]->size());
+            if (tail < chains[i]->size()) {
+                chain = i;
+                at = tail;
+                break;
+            }
+        }
         std::vector<ConvCheckpoint>& ch = *chains[chain];
         if (ckd_inflight(ch[at].state_a.data())) {
             ckd_finish();   // a failed save drops its own checkpoint: look again
